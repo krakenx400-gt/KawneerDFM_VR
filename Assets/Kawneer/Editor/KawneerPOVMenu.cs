@@ -19,6 +19,16 @@ namespace Kawneer.DFM.EditorTools
             go.AddComponent<POVRecorder>().outRoot = root;
             Debug.Log("[Kawneer] Recording POV clips to " + root);
         }
+
+        [MenuItem("Kawneer/Record Cinematic Takes (Play mode)", priority = 6)]
+        static void RecordCine()
+        {
+            if (!Application.isPlaying) { EditorUtility.DisplayDialog("Kawneer", "Press Play first (right after Play, while the welcome screen shows).", "OK"); return; }
+            var root = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), "..", "_cine"));
+            Directory.CreateDirectory(root);
+            new GameObject("CineRecorder").AddComponent<CineRecorder>().outRoot = root;
+            Debug.Log("[Kawneer] Recording cinematic takes to " + root);
+        }
     }
 }
 #endif

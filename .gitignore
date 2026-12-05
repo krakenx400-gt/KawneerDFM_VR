@@ -60,3 +60,7 @@ desktop.ini
 
 # stray copy in the project root (the real one is in Videos/)
 /KawneerDFM_VR_Teaser_v1.mp4
+
+# loose renders in the project root (finals live in Videos/)
+/*.mp4
+/*.jpg
